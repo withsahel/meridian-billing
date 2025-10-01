@@ -1,0 +1,14 @@
+policies:
+  discount_cap:
+    max_pct: 20
+    approval_required_above: 15
+    approvers: [sales_director, deal_desk]
+  payment_terms:
+    default: net-30
+    max_without_approval: net-45
+    approval_required: [finance_vp]
+  refund_cap:
+    max_amount: 5000
+    approval_required: true
+  credit_memo_cap:
+    max_amount: 10000

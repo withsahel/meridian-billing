@@ -1,0 +1,215 @@
+site: meridian
+api_version: v2
+
+webhooks:
+  endpoint: https://api.meridian-hq.io/webhook/chargebee
+  events:
+    - subscription_created
+    - subscription_changed
+    - subscription_cancelled
+    - subscription_reactivated
+    - invoice_generated
+    - invoice_updated
+    - payment_succeeded
+    - payment_failed
+    - payment_refunded
+    - credit_note_created
+    - addon_created
+    - addon_updated
+
+# All plan IDs registered in the Chargebee catalog.
+# This list is the billing-system source of truth; plan_registry.py is the feature source of truth.
+# Last synced: 2026-03-14. Drift tracker: Linear BILLING-199.
+plans:
+  # Current public catalog
+  - id: starter-USD-Monthly
+    internal_key: starter
+    price: 4900
+    period: month
+    currency: USD
+  - id: starter-USD-Annual
+    internal_key: starter_annual
+    price: 49980
+    period: year
+    currency: USD
+  - id: professional-USD-Monthly
+    internal_key: professional
+    price: 14900
+    period: month
+    currency: USD
+  - id: professional-USD-Annual
+    internal_key: professional_annual
+    price: 152100
+    period: year
+    currency: USD
+  - id: business-USD-Monthly
+    internal_key: business
+    price: 44900
+    period: month
+    currency: USD
+  - id: business-USD-Annual
+    internal_key: business_annual
+    price: 457980
+    period: year
+    currency: USD
+  - id: enterprise-USD-Annual
+    internal_key: enterprise
+    price: 0       # custom invoice — price set per contract
+    period: year
+    currency: USD
+
+  # Enterprise commit tiers
+  - id: enterprise-50k-USD-Annual
+    internal_key: enterprise_50k
+    price: 5000000    # $50,000 — floor; actuals billed on true-up
+    period: year
+    currency: USD
+  - id: enterprise-100k-USD-Annual
+    internal_key: enterprise_100k
+    price: 10000000
+    period: year
+    currency: USD
+  - id: enterprise-250k-plus-USD-Annual
+    internal_key: enterprise_250k_plus
+    price: 25000000
+    period: year
+    currency: USD
+
+  # Named-account custom plans
+  - id: enterprise-apex-2023-USD-Annual
+    internal_key: enterprise_apex_2023
+    price: 18000000
+    period: year
+    currency: USD
+  - id: enterprise-buildright-2024-USD-Annual
+    internal_key: enterprise_buildright_2024
+    price: 34000000
+    period: year
+    currency: USD
+  - id: enterprise-siteforge-2025-USD-Annual
+    internal_key: enterprise_siteforge_2025
+    price: 9500000
+    period: year
+    currency: USD
+
+  # Legacy / grandfathered (still active for existing subs — do not archive)
+  - id: starter-v1-USD-Monthly
+    internal_key: starter_v1
+    price: 3900
+    period: month
+    currency: USD
+    status: archived    # no new signups; existing subs continue
+  - id: starter-v1-USD-Annual
+    internal_key: starter_v1_annual
+    price: 39800
+    period: year
+    currency: USD
+    status: archived
+  - id: team-plan-USD-Monthly
+    internal_key: team_plan
+    price: 19900
+    period: month
+    currency: USD
+    status: archived
+  - id: team-plan-USD-Annual
+    internal_key: team_plan_annual
+    price: 199000
+    period: year
+    currency: USD
+    status: archived
+  - id: growth-legacy-USD-Monthly
+    internal_key: growth_legacy
+    price: 29900
+    period: month
+    currency: USD
+    status: archived
+  - id: growth-legacy-USD-Annual
+    internal_key: growth_legacy_annual
+    price: 299000
+    period: year
+    currency: USD
+    status: archived
+  - id: pro-legacy-USD-Monthly
+    internal_key: pro_legacy
+    price: 9900
+    period: month
+    currency: USD
+    status: archived
+  - id: pro-v1-USD-Monthly
+    internal_key: pro_v1
+    price: 8900
+    period: month
+    currency: USD
+    status: archived
+  - id: pro-v1-USD-Annual
+    internal_key: pro_v1_annual
+    price: 89000
+    period: year
+    currency: USD
+    status: archived
+  - id: basic-plan-USD-Monthly
+    internal_key: basic_plan
+    price: 1900
+    period: month
+    currency: USD
+    status: archived
+
+  # Partner / channel
+  - id: partner-starter-USD-Monthly
+    internal_key: partner_starter
+    price: 3430
+    period: month
+    currency: USD
+  - id: partner-professional-USD-Monthly
+    internal_key: partner_professional
+    price: 11175
+    period: month
+    currency: USD
+
+addons:
+  - id: sso-addon-USD-Monthly
+    internal_key: sso_addon
+    price: 4900
+    period: month
+  - id: scim-addon-USD-Monthly
+    internal_key: scim_addon
+    price: 7900
+    period: month
+  - id: netsuite-addon-USD-Monthly
+    internal_key: netsuite_addon
+    price: 19900
+    period: month
+    status: archived   # new sales use Business tier; existing addon subs grandfathered
+  - id: salesforce-addon-USD-Monthly
+    internal_key: salesforce_addon
+    price: 14900
+    period: month
+    status: archived
+  - id: advanced-reporting-addon-USD-Monthly
+    internal_key: advanced_reporting_addon
+    price: 3900
+    period: month
+  - id: seat-block-5-USD-Monthly
+    internal_key: seat_block_5
+    price: 3500
+    period: month
+    type: quantity    # Chargebee quantity-based addon
+  - id: seat-block-10-USD-Monthly
+    internal_key: seat_block_10
+    price: 6500
+    period: month
+    type: quantity
+  - id: api-boost-100k-USD-Monthly
+    internal_key: api_boost_100k
+    price: 2900
+    period: month
+    type: quantity
+  - id: api-boost-500k-USD-Monthly
+    internal_key: api_boost_500k
+    price: 9900
+    period: month
+    type: quantity
+  - id: priority-support-addon-USD-Monthly
+    internal_key: priority_support_addon
+    price: 9900
+    period: month

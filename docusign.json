@@ -1,0 +1,5 @@
+{
+  "integration_key": "${DOCUSIGN_INTEGRATION_KEY}",
+  "oauth_base_path": "account.docusign.com",
+  "rest_base_path": "https://na4.docusign.net/restapi"
+}

@@ -1,0 +1,12 @@
+{
+  "oauth": {
+    "client_id": "${SALESFORCE_CLIENT_ID}",
+    "client_secret": "${SALESFORCE_CLIENT_SECRET}",
+    "login_url": "https://login.salesforce.com",
+    "scopes": ["api", "refresh_token"]
+  },
+  "cpq": {
+    "enabled": true,
+    "approval_process": "Enterprise_Deal_Approval"
+  }
+}

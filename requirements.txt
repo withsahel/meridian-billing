@@ -1,0 +1,16 @@
+# Aggregate Python dependencies (services also declare their own requirements.txt).
+stripe>=7.0.0
+chargebee>=2.0.0
+docusign-esign>=3.26.0
+simple-salesforce>=1.12.0
+hubspot-api-client>=8.0.0
+anrok-python>=0.1.0
+netsuite>=0.8.0
+avatax>=22.7.0
+columntax>=0.1.0
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+requests>=2.31.0

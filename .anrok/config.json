@@ -1,0 +1,6 @@
+{
+  "account_id": "mrd_acct_demo",
+  "nexus": ["US-CA", "US-NY", "US-TX", "US-WA"],
+  "mode": "live",
+  "webhook_endpoint": "https://api.meridian-hq.io/webhooks/anrok"
+}

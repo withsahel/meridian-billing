@@ -1,0 +1,7 @@
+{
+  "app_id": "meridian-revenue",
+  "scopes": ["crm.objects.contacts.read", "crm.objects.deals.write"],
+  "webhooks": {
+    "target_url": "https://api.meridian-hq.io/webhooks/hubspot"
+  }
+}

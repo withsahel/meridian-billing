@@ -1,0 +1,102 @@
+{
+  "endpoint": "http://localhost:8765",
+  "version": ">=0.1.0",
+  "backends": {
+    "env": { "enabled": true }
+  },
+  "audit": {
+    "sinks": "file",
+    "log_file": "sidecar-audit.log"
+  },
+  "providers": [
+    {
+      "name": "stripe",
+      "display_name": "Stripe",
+      "roles": ["billing", "collections"],
+      "credentials": [
+        { "name": "api_key", "backend": "env", "key": "STRIPE_SECRET_KEY" }
+      ]
+    },
+    {
+      "name": "chargebee",
+      "display_name": "Chargebee",
+      "roles": ["billing", "provisioning"],
+      "credentials": [
+        { "name": "api_key", "backend": "env", "key": "CHARGEBEE_API_KEY" },
+        { "name": "site",    "backend": "env", "key": "CHARGEBEE_SITE" }
+      ]
+    },
+    {
+      "name": "docusign",
+      "display_name": "DocuSign",
+      "roles": ["cpq"],
+      "credentials": [
+        { "name": "api_key", "backend": "env", "key": "DOCUSIGN_INTEGRATION_KEY" }
+      ]
+    },
+    {
+      "name": "salesforce",
+      "display_name": "Salesforce",
+      "roles": ["crm", "cpq"],
+      "credentials": [
+        { "name": "instance_url", "backend": "env", "key": "SALESFORCE_INSTANCE_URL" },
+        { "name": "access_token", "backend": "env", "key": "SALESFORCE_ACCESS_TOKEN" }
+      ]
+    },
+    {
+      "name": "hubspot",
+      "display_name": "HubSpot",
+      "roles": ["crm"],
+      "credentials": [
+        { "name": "api_key", "backend": "env", "key": "HUBSPOT_ACCESS_TOKEN" }
+      ]
+    },
+    {
+      "name": "netsuite",
+      "display_name": "NetSuite",
+      "roles": ["revrec", "subledger"],
+      "credentials": [
+        { "name": "account_id",      "backend": "env", "key": "NETSUITE_ACCOUNT_ID" },
+        { "name": "consumer_key",    "backend": "env", "key": "NETSUITE_CONSUMER_KEY" },
+        { "name": "consumer_secret", "backend": "env", "key": "NETSUITE_CONSUMER_SECRET" },
+        { "name": "token_id",        "backend": "env", "key": "NETSUITE_TOKEN_ID" },
+        { "name": "token_secret",    "backend": "env", "key": "NETSUITE_TOKEN_SECRET" }
+      ]
+    },
+    {
+      "name": "anrok",
+      "display_name": "Anrok",
+      "roles": ["tax"],
+      "credentials": [
+        { "name": "api_key", "backend": "env", "key": "ANROK_API_KEY" }
+      ]
+    },
+    {
+      "name": "avalara",
+      "display_name": "Avalara",
+      "roles": ["tax"],
+      "credentials": [
+        { "name": "username", "backend": "env", "key": "AVALARA_ACCOUNT_ID" },
+        { "name": "password", "backend": "env", "key": "AVALARA_LICENSE_KEY" }
+      ]
+    },
+    {
+      "name": "columntax",
+      "display_name": "ColumnTax",
+      "roles": ["tax"],
+      "credentials": [
+        { "name": "api_key", "backend": "env", "key": "COLUMNTAX_API_KEY" }
+      ]
+    }
+  ],
+  "policy": {
+    "hash": "meridian-demo-v1",
+    "rules": {
+      "allow": [
+        { "action": "provider_operation" },
+        { "action": "vendor_discovery" }
+      ],
+      "require_approval": []
+    }
+  }
+}

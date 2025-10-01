@@ -1,0 +1,16 @@
+{
+  "name": "meridian-notifications",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@slack/web-api": "^7.0.2",
+    "@hubspot/api-client": "^11.0.0",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.8"
+  }
+}
