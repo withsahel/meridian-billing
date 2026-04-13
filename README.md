@@ -34,9 +34,6 @@ Then open [http://127.0.0.1:3030/pricing](http://127.0.0.1:3030/pricing).
 3. Node services: `npm install` in `webhook-receiver/`, `notifications/`, and `web/`.
 4. Optional: `docker compose up --build` from this directory (requires Docker).
 
-## Synthetic git history
-
-To attach a backdated author timeline when publishing this folder as its **own** repository, copy it to a fresh directory, `git init`, then run `bash scripts/create-git-history.sh`. Do **not** run that script blindly against the Sahel monorepo root.
 
 ## License
 
