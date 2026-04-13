@@ -1,6 +1,6 @@
 # Meridian Billing Platform (demo)
 
-Meridian is a construction SaaS revenue stack demo used by [Sahel](https://github.com/sahel) to exercise static repo scanning, SAHL generation, and attestation narratives. This tree is intentionally **not** wired to production credentials.
+Meridian is a construction SaaS revenue stack demo used by [Sahel](https://withsahel.com) to exercise static repo scanning, SAHL generation, and attestation narratives. This tree is intentionally **not** wired to production credentials.
 
 ## Architecture
 
